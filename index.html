@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Research Framework — Cross-Border Mobility & Consumption</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --card: #ffffff;
+      --card-subtle: #f1f3f6;
+      --text: #181c20;
+      --muted: #5c6570;
+      --line: #e2e6ec;
+      --accent: #1f4e78;
+      --accent-soft: #eef4fa;
+      --tag-bg: #eef1f5;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 28px 18px 40px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .header {
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    /* Stage Card */
+    .stage {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .stage-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .stage-num {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-right: 8px;
+    }
+
+    .stage-title {
+      font-size: 18px;
+      font-weight: 700;
+      display: inline;
+    }
+
+    .methods-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .method-pill {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+      background: var(--tag-bg);
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    /* Grid blocks inside stage */
+    .flow-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .box {
+      background: var(--card-subtle);
+      border: 1px solid #e7ebf0;
+      border-radius: 9px;
+      padding: 13px 14px;
+      cursor: pointer;
+      transition: border-color 0.18s ease, background 0.18s ease, transform 0.15s ease;
+    }
+
+    .box:hover {
+      border-color: var(--accent);
+      background: #f8fbfe;
+      transform: translateY(-1px);
+    }
+
+    .box.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .box-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .box-main {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .box-sub {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .chip {
+      font-size: 12px;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      padding: 2px 8px;
+      border-radius: 5px;
+      color: var(--text);
+    }
+
+    /* Detail inspector strip */
+    .inspector {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-left: 3px solid var(--accent);
+      background: #fafbfd;
+      border-radius: 0 8px 8px 0;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .inspector strong {
+      color: var(--text);
+    }
+
+    /* Connector arrow */
+    .connector {
+      text-align: center;
+      font-size: 18px;
+      color: #8b95a1;
+      margin: 10px 0;
+      user-select: none;
+    }
+
+    /* Bottom supplementary indicators */
+    .metrics-card {
+      margin-top: 18px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .metrics-title {
+      font-size: 14px;
+      font-weight: 700;
+      margin: 0 0 12px;
+      color: var(--text);
+    }
+
+    .metrics-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 10px;
+    }
+
+    .metric-item {
+      background: var(--card-subtle);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 13px;
+    }
+
+    .metric-item span {
+      display: block;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 2px;
+    }
+
+    /* Footer */
+    .footer {
+      margin-top: 18px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      font-size: 12.5px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="eyebrow">Research Methodology &amp; Workflow</div>
+      <h1>Cross-Border Travel &amp; Consumption Framework</h1>
+      <p class="subtitle">From mobile signalling trajectories to hot consumption corridors, attribution analysis, and border-crossing optimization</p>
+    </header>
+
+    <!-- Stage 01 -->
+    <section class="stage">
+      <div class="stage-header">
+        <div>
+          <span class="stage-num">01</span>
+          <h2 class="stage-title">Identification of Cross-border Travel Hotspots and Population Profiling</h2>
+        </div>
+        <div class="methods-bar">
+          <span class="method-pill">Data Fusion</span>
+          <span class="method-pill">GIS Spatial Matching</span>
+          <span class="method-pill">Descriptive Statistical Analysis</span>
+        </div>
+      </div>
+
+      <div class="flow-grid">
+        <div class="box" onclick="inspect(this, 'Mobile Phone Signaling Data', 'Captures Origin, Border Crossing, and Destination records to reconstruct cross-border movement chains.')">
+          <div class="box-label">Mobility Input</div>
+          <div class="box-main">Mobile Phone Signaling Data</div>
+          <div class="chip-row">
+            <span class="chip">Origin</span>
+            <span class="chip">Border Crossing</span>
+            <span class="chip">Destination</span>
+          </div>
+        </div>
+
+        <div class="box" onclick="inspect(this, 'Spatial Analysis Unit', 'Harmonizes multi-source spatial layers onto a unified 1000-Meter Spatial Grid for consistent cross-border comparison.')">
+          <div class="box-label">Spatial Unit</div>
+          <div class="box-main">The Same Unit for Statistics</div>
+          <div class="box-sub">Construct <strong>1000-Meter Spatial Grid</strong></div>
+        </div>
+
+        <div class="box" onclick="inspect(this, 'Trip Purpose Classification', 'Matches destinations with POI, Land Use, and Building AOI datasets to classify cross-border trip purposes and detect hot spending purposes.')">
+          <div class="box-label">Semantic Enrichment</div>
+          <div class="box-main">Classify Cross-Border Trip Purposes</div>
+          <div class="chip-row">
+            <span class="chip">Destination + POI</span>
+            <span class="chip">Land Use</span>
+            <span class="chip">Building AOI</span>
+          </div>
+        </div>
+
+        <div class="box" onclick="inspect(this, 'Spending Population Profile', 'Profiles cross-border consumers across demographic attributes and anchor locations to characterize who travels for spending.')">
+          <div class="box-label">User Profiling</div>
+          <div class="box-main">Profile of People Who Travel for Spending</div>
+          <div class="chip-row">
+            <span class="chip">Age</span><span class="chip">Gender</span>
+            <span class="chip">Car Ownership</span><span class="chip">Income</span>
+            <span class="chip">Work Location</span><span class="chip">Home Location</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="inspector" id="inspector-01">
+        <strong>Tip:</strong> Click any block above to inspect its role in Stage 01.
+      </div>
+    </section>
+
+    <div class="connector">↓</div>
+
+    <!-- Stage 02 -->
+    <section class="stage">
+      <div class="stage-header">
+        <div>
+          <span class="stage-num">02</span>
+          <h2 class="stage-title">Identification of Hot Consumption Corridors and Analysis of The Causes</h2>
+        </div>
+        <div class="methods-bar">
+          <span class="method-pill">Spatial Aggregation</span>
+          <span class="method-pill">Network Analysis</span>
+          <span class="method-pill">ANOVA / ANCOVA Attribution</span>
+        </div>
+      </div>
+
+      <div class="flow-grid">
+        <div class="box" onclick="inspect(this, 'Corridor Construction', 'Builds OD matrices from signaling data, merges nearby/overlapping routes, and aggregates flow statistics to delineate Hot Spending Corridors.')">
+          <div class="box-label">Route &amp; Flow Extraction</div>
+          <div class="box-main">Build Consumption Corridor</div>
+          <div class="box-sub">OD Matrix → Integrate Overlapping Routes → <strong>Hot Spending Corridors</strong></div>
+        </div>
+
+        <div class="box" onclick="inspect(this, 'Attribution Variables', 'Tests how Corridor Flow Level (dependent variable) varies across Personal Factors and Origin Space Factors using ANOVA/ANCOVA.')">
+          <div class="box-label">Attribution Design</div>
+          <div class="box-main">Causes of Flow Differences</div>
+          <div class="box-sub"><strong>Y:</strong> Corridor Flow Level<br/><strong>X:</strong> Personal Factors + Origin Space Factors</div>
+        </div>
+      </div>
+
+      <div class="inspector" id="inspector-02">
+        <strong>Tip:</strong> Click a block in Stage 02 to view corridor construction and attribution details.
+      </div>
+    </section>
+
+    <div class="connector">↓</div>
+
+    <!-- Stage 03 -->
+    <section class="stage">
+      <div class="stage-header">
+        <div>
+          <span class="stage-num">03</span>
+          <h2 class="stage-title">Unequal Access Problems in Travel Chain and Border Crossing Improvement</h2>
+        </div>
+        <div class="methods-bar">
+          <span class="method-pill">GIS Accessibility</span>
+          <span class="method-pill">Scenario Simulation</span>
+          <span class="method-pill">Modelling</span>
+        </div>
+      </div>
+
+      <div class="flow-grid">
+        <div class="box" onclick="inspect(this, 'Travel Chain Bottlenecks', 'Decomposes cross-border journeys into Origin–Border Crossing, Border Crossing, and Border Crossing–Shopping Area to diagnose unequal access.')">
+          <div class="box-label">Chain Diagnosis</div>
+          <div class="box-main">Travel Chain &amp; Chain Problems</div>
+          <div class="chip-row">
+            <span class="chip">Origin → Border</span>
+            <span class="chip">Border Crossing</span>
+            <span class="chip">Border → Shopping Area</span>
+          </div>
+        </div>
+
+        <div class="box" onclick="inspect(this, 'Scenario & Optimization Modelling', 'Evaluates traffic optimization and multi-scenario interventions (Scenario 1, 2, 3, ...) to optimize cross-border consumption and travel.')">
+          <div class="box-label">Policy &amp; Simulation</div>
+          <div class="box-main">Optimization of Cross-Border Travel</div>
+          <div class="box-sub">Traffic Optimization Simulation + Scenario 1 / 2 / 3 / ...</div>
+        </div>
+      </div>
+
+      <div class="inspector" id="inspector-03">
+        <strong>Tip:</strong> Click a block in Stage 03 to view travel chain segments and simulation logic.
+      </div>
+    </section>
+
+    <!-- Supporting Evaluation Dimensions -->
+    <section class="metrics-card">
+      <h3 class="metrics-title">Key Evaluation &amp; Bottleneck Dimensions</h3>
+      <div class="metrics-list">
+        <div class="metric-item">
+          <span>Travel Time + Transportation</span>
+          Evaluates multi-modal transit efficiency across travel segments.
+        </div>
+        <div class="metric-item">
+          <span>Border Clearance + Port Saturation</span>
+          Compares port clearance delays against port capacity saturation.
+        </div>
+        <div class="metric-item">
+          <span>Travel Time + Detour Ratio</span>
+          Captures spatial friction and extra detour burden along the chain.
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>Data Sources: Mobile Phone Signaling Data, POI, Land Use &amp; Building AOI</span>
+      <span>Framework designed for StoryMap interactive embedding</span>
+    </footer>
+  </div>
+
+  <script>
+    function inspect(el, title, desc) {
+      const stage = el.closest('.stage');
+      stage.querySelectorAll('.box').forEach(b => b.classList.remove('active'));
+      el.classList.add('active');
+      const box = stage.querySelector('.inspector');
+      box.innerHTML = `<strong>${title}:</strong> ${desc}`;
+    }
+  </script>
+</body>
+</html>
